@@ -11,7 +11,7 @@ pub fn parse(line: String) -> Command {
     match parts.next().unwrap() {
         "GET" => Command::GET(parts.next().unwrap().to_string()),
         "PUT" => {
-            let mut input = parts.next().unwrap().split(" ");
+            let mut input = parts.next().unwrap().splitn(2, " ");
             Command::PUT(
                 input.next().unwrap().to_string(),
                 input.next().unwrap().to_string(),
