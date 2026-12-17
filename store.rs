@@ -24,10 +24,14 @@ impl Store {
     }
 
     pub fn list(&self) -> Vec<(&str, &str)> {
-        self.data
+        let mut output: Vec<(&str, &str)> = self
+            .data
             .iter()
             .map(|item| (item.0.as_str(), item.1.as_str()))
-            .collect()
+            .collect();
+
+        output.sort_by(|a, b| a.0.cmp(b.0));
+        output
     }
 
     pub fn count(&self) -> usize {
